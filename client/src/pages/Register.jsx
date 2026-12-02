@@ -182,7 +182,7 @@ const Register = () => {
                 </div>
               )}
 
-              <form onSubmit={handleFormSubmit} className="space-y-4">
+              <form onSubmit={handleFormSubmit} autoComplete="off" className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
                   <div className="relative">
@@ -190,9 +190,10 @@ const Register = () => {
                     <input
                       type="text"
                       required
+                      autoComplete="off"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder={role === 'student' ? 'Nitin Kumar' : 'Sarah Jenkins'}
+                      placeholder="Enter your full name"
                       className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                     />
                   </div>
@@ -207,9 +208,10 @@ const Register = () => {
                     <input
                       type="email"
                       required
+                      autoComplete="off"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder={role === 'student' ? 'student@university.edu' : 'recruiter@company.com'}
+                      placeholder={role === 'student' ? 'Enter your student email address' : 'Enter your company email address'}
                       className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                     />
                   </div>
@@ -225,9 +227,10 @@ const Register = () => {
                       <GraduationCap className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                       <input
                         type="text"
+                        autoComplete="off"
                         value={college}
                         onChange={(e) => setCollege(e.target.value)}
-                        placeholder="e.g. Delhi Technological University, IIT, BITS"
+                        placeholder="Enter your college or university"
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                       />
                     </div>
@@ -239,9 +242,10 @@ const Register = () => {
                       <Building className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                       <input
                         type="text"
+                        autoComplete="off"
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        placeholder="e.g. Stripe, Google, FastHire"
+                        placeholder="Enter your company name"
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                       />
                     </div>
@@ -256,6 +260,7 @@ const Register = () => {
                       type="password"
                       required
                       minLength={6}
+                      autoComplete="new-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
@@ -320,7 +325,7 @@ const Register = () => {
               </div>
             )}
 
-            <form onSubmit={handleOtpSubmit} className="space-y-4">
+            <form onSubmit={handleOtpSubmit} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-2 text-center">
                   Enter 6-Digit Registration Code
@@ -330,6 +335,7 @@ const Register = () => {
                   maxLength={6}
                   required
                   autoFocus
+                  autoComplete="one-time-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                   placeholder="••••••"

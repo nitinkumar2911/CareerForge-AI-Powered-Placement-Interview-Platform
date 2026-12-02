@@ -31,7 +31,7 @@ const RecruiterDashboard = () => {
   const [showDossierModal, setShowDossierModal] = useState(false);
   const [selectedDossier, setSelectedDossier] = useState(null);
   const [purpose, setPurpose] = useState('');
-  const [organization, setOrganization] = useState(user?.companyName || '');
+  const [organization, setOrganization] = useState('');
   const [requestSubmitting, setRequestSubmitting] = useState(false);
   const [requestNotice, setRequestNotice] = useState('');
 
@@ -283,7 +283,7 @@ const RecruiterDashboard = () => {
               </div>
             </div>
 
-            <form onSubmit={handleAnalyticsRequestSubmit} className="space-y-4">
+            <form onSubmit={handleAnalyticsRequestSubmit} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">
                   Company / Organization Name
@@ -291,9 +291,10 @@ const RecruiterDashboard = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="e.g. Acme Corp, Tech Innovations"
+                  placeholder="Enter your company or organization name"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-emerald-500"
                 />
               </div>
@@ -307,7 +308,7 @@ const RecruiterDashboard = () => {
                   rows={3}
                   value={purpose}
                   onChange={(e) => setPurpose(e.target.value)}
-                  placeholder="e.g. Talent benchmarking, market CTC compensation evaluation, campus hiring targets..."
+                  placeholder="Describe your intended purpose for access"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-emerald-500 resize-none"
                 />
               </div>

@@ -104,14 +104,15 @@ const JobListings = () => {
 
       {/* Search and Filters Bar */}
       <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSearchSubmit} autoComplete="off" className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
             <input
               type="text"
+              autoComplete="off"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by role, tech stack (React, Node, Go) or company..."
+              placeholder="Search by role, skills, or company..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs outline-none focus:border-brand-500 transition-all"
             />
           </div>

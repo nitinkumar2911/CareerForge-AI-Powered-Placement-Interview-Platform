@@ -87,55 +87,28 @@ exports.getMyResume = async (req, res, next) => {
     let resume = await Resume.findOne({ student: req.user.id });
 
     if (!resume) {
-      // Prepopulate with user details
+      // Initialize blank resume structure without pre-populated dummy details
       resume = await Resume.create({
         student: req.user.id,
         personalInfo: {
-          fullName: req.user.name,
-          email: req.user.email,
+          fullName: req.user.name || '',
+          email: req.user.email || '',
           phone: req.user.phone || '',
           location: req.user.location || '',
           github: req.user.githubUrl || '',
           linkedin: req.user.linkedinUrl || '',
           website: req.user.portfolioUrl || '',
-          summary: req.user.bio || 'Aspiring Software Engineer passionate about developing high-performance web applications and distributed systems.',
+          summary: req.user.bio || '',
           profilePicture: req.user.avatar || ''
         },
-        education: [
-          {
-            institution: req.user.college || 'National Institute of Technology',
-            degree: 'Bachelor of Technology',
-            fieldOfStudy: 'Computer Science and Engineering',
-            startYear: '2022',
-            endYear: req.user.graduationYear || '2026',
-            grade: req.user.cgpa ? `CGPA: ${req.user.cgpa}/10.0` : 'CGPA: 8.8/10.0'
-          }
-        ],
-        experience: [
-          {
-            company: 'TechNovate Labs',
-            role: 'Software Development Intern',
-            location: 'Remote',
-            startDate: 'May 2025',
-            endDate: 'August 2025',
-            current: false,
-            description: 'Engineered RESTful microservices reducing API latency by 32%. Implemented automated CI/CD deployment pipelines using Docker.'
-          }
-        ],
-        projects: [
-          {
-            title: 'CloudSync – Distributed File Storage',
-            techStack: ['React', 'Node.js', 'AWS S3', 'MongoDB'],
-            description: 'Architected a secure file synchronization platform serving 2,500+ active users with end-to-end encryption.',
-            liveLink: 'https://cloudsync-demo.io',
-            githubLink: 'https://github.com/demo/cloudsync'
-          }
-        ],
+        education: [],
+        experience: [],
+        projects: [],
         skills: {
-          technical: ['JavaScript', 'TypeScript', 'Python', 'Go', 'SQL'],
-          frameworks: ['React', 'Node.js', 'Express.js', 'Tailwind CSS', 'Next.js'],
-          tools: ['Git', 'Docker', 'MongoDB', 'PostgreSQL', 'Redis', 'AWS'],
-          softSkills: ['Problem Solving', 'System Design', 'Agile Collaboration']
+          technical: [],
+          frameworks: [],
+          tools: [],
+          softSkills: []
         },
         template: 'modern'
       });

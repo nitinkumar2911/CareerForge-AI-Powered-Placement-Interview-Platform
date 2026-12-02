@@ -7,9 +7,9 @@ const PostJob = () => {
   const navigate = useNavigate();
   const [title, setTitle] = useState('');
   const [company, setCompany] = useState('');
-  const [location, setLocation] = useState('Remote');
-  const [jobType, setJobType] = useState('Full-time');
-  const [experienceLevel, setExperienceLevel] = useState('Entry Level');
+  const [location, setLocation] = useState('');
+  const [jobType, setJobType] = useState('');
+  const [experienceLevel, setExperienceLevel] = useState('');
   const [salaryRange, setSalaryRange] = useState('');
   const [description, setDescription] = useState('');
   const [requirements, setRequirements] = useState('');
@@ -63,16 +63,17 @@ const PostJob = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Job Title</label>
               <input
                 type="text"
                 required
+                autoComplete="off"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Full Stack Software Engineer"
+                placeholder="Enter job title"
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
               />
             </div>
@@ -82,9 +83,10 @@ const PostJob = () => {
               <input
                 type="text"
                 required
+                autoComplete="off"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Stripe, CloudNova, etc."
+                placeholder="Enter company name"
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
               />
             </div>
@@ -94,9 +96,10 @@ const PostJob = () => {
               <input
                 type="text"
                 required
+                autoComplete="off"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="San Francisco, CA / Remote"
+                placeholder="Enter job location"
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
               />
             </div>
@@ -105,9 +108,10 @@ const PostJob = () => {
               <label className="block text-xs font-semibold text-slate-300 mb-1">Compensation / Salary Range</label>
               <input
                 type="text"
+                autoComplete="off"
                 value={salaryRange}
                 onChange={(e) => setSalaryRange(e.target.value)}
-                placeholder="$110,000 - $135,000 / yr"
+                placeholder="Enter compensation or salary range"
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
               />
             </div>
@@ -115,10 +119,12 @@ const PostJob = () => {
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Job Type</label>
               <select
+                required
                 value={jobType}
                 onChange={(e) => setJobType(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs outline-none focus:border-brand-500"
               >
+                <option value="">Select job type</option>
                 <option value="Full-time">Full-time</option>
                 <option value="Internship">Internship</option>
                 <option value="Remote">Remote</option>
@@ -130,10 +136,12 @@ const PostJob = () => {
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Experience Level</label>
               <select
+                required
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs outline-none focus:border-brand-500"
               >
+                <option value="">Select experience level</option>
                 <option value="Entry Level">Entry Level</option>
                 <option value="Internship">Internship</option>
                 <option value="Mid Level">Mid Level</option>
@@ -146,9 +154,10 @@ const PostJob = () => {
             <label className="block text-xs font-semibold text-slate-300 mb-1">Required Tech Stack Skills (comma separated)</label>
             <input
               type="text"
+              autoComplete="off"
               value={skills}
               onChange={(e) => setSkills(e.target.value)}
-              placeholder="React, Node.js, TypeScript, PostgreSQL, Docker"
+              placeholder="Enter required skills (comma separated)"
               className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
             />
           </div>
@@ -160,7 +169,7 @@ const PostJob = () => {
               required
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Detailed overview of team mission, technology stack, and day-to-day work..."
+              placeholder="Enter detailed role description and responsibilities"
               className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
             />
           </div>
@@ -171,7 +180,7 @@ const PostJob = () => {
               rows={3}
               value={requirements}
               onChange={(e) => setRequirements(e.target.value)}
-              placeholder="Strong JavaScript / TypeScript foundations&#10;Experience with RESTful microservices..."
+              placeholder="Enter key requirements (one per line)"
               className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
             />
           </div>

@@ -222,7 +222,7 @@ const StudentProfile = () => {
 
       {/* TAB: Profile Info */}
       {activeTab === 'profile' && (
-        <form onSubmit={handleProfileSave} className="space-y-6">
+        <form onSubmit={handleProfileSave} autoComplete="off" className="space-y-6">
 
           {/* Basic Info */}
           <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
@@ -236,6 +236,8 @@ const StudentProfile = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
+                  placeholder="Enter your full name"
                   value={profileData.name}
                   onChange={e => setProfileData(p => ({ ...p, name: e.target.value }))}
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 transition-all"
@@ -256,9 +258,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.phone}
                   onChange={e => setProfileData(p => ({ ...p, phone: e.target.value }))}
-                  placeholder="+91 98765 43210"
+                  placeholder="Enter your phone number"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -268,9 +271,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.location}
                   onChange={e => setProfileData(p => ({ ...p, location: e.target.value }))}
-                  placeholder="Bangalore, Karnataka"
+                  placeholder="Enter your location"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -278,9 +282,10 @@ const StudentProfile = () => {
                 <label className="block text-xs text-slate-400 mb-1">Professional Title / Headline</label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.title}
                   onChange={e => setProfileData(p => ({ ...p, title: e.target.value }))}
-                  placeholder="Full Stack Developer | React & Node.js Enthusiast"
+                  placeholder="Enter your professional title or headline"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -290,7 +295,7 @@ const StudentProfile = () => {
                   rows={3}
                   value={profileData.bio}
                   onChange={e => setProfileData(p => ({ ...p, bio: e.target.value }))}
-                  placeholder="Brief description about yourself, your interests and goals..."
+                  placeholder="Write a brief description about yourself"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 resize-none"
                 />
               </div>
@@ -310,9 +315,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.college}
                   onChange={e => setProfileData(p => ({ ...p, college: e.target.value }))}
-                  placeholder="GLA University, Mathura"
+                  placeholder="Enter your college or university"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -322,9 +328,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.graduationYear}
                   onChange={e => setProfileData(p => ({ ...p, graduationYear: e.target.value }))}
-                  placeholder="2026"
+                  placeholder="Enter graduation year"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -334,9 +341,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={profileData.cgpa}
                   onChange={e => setProfileData(p => ({ ...p, cgpa: e.target.value }))}
-                  placeholder="9.1 / 10.0"
+                  placeholder="Enter CGPA or percentage"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -356,9 +364,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="url"
+                  autoComplete="off"
                   value={profileData.githubUrl}
                   onChange={e => setProfileData(p => ({ ...p, githubUrl: e.target.value }))}
-                  placeholder="https://github.com/username"
+                  placeholder="Enter your GitHub URL"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -368,9 +377,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="url"
+                  autoComplete="off"
                   value={profileData.linkedinUrl}
                   onChange={e => setProfileData(p => ({ ...p, linkedinUrl: e.target.value }))}
-                  placeholder="https://linkedin.com/in/username"
+                  placeholder="Enter your LinkedIn URL"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -380,9 +390,10 @@ const StudentProfile = () => {
                 </label>
                 <input
                   type="url"
+                  autoComplete="off"
                   value={profileData.portfolioUrl}
                   onChange={e => setProfileData(p => ({ ...p, portfolioUrl: e.target.value }))}
-                  placeholder="https://myportfolio.dev"
+                  placeholder="Enter your portfolio or website URL"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>
@@ -419,7 +430,7 @@ const StudentProfile = () => {
       {/* TAB: Security */}
       {activeTab === 'security' && (
         <div className="space-y-6">
-          <form onSubmit={handlePasswordChange} className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
+          <form onSubmit={handlePasswordChange} autoComplete="off" className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
             <h3 className="text-sm font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
               <Lock className="w-4 h-4 text-amber-400" />
               Change Password
@@ -437,6 +448,8 @@ const StudentProfile = () => {
                     <input
                       type={field.show ? 'text' : 'password'}
                       required
+                      autoComplete="new-password"
+                      placeholder={`Enter ${field.label.toLowerCase()}`}
                       value={passwordData[field.key]}
                       onChange={e => setPasswordData(p => ({ ...p, [field.key]: e.target.value }))}
                       className="w-full px-3 py-2.5 pr-10 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 transition-all"

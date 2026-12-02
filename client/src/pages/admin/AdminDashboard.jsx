@@ -352,6 +352,7 @@ const AdminDashboard = () => {
             <h3 className="text-sm font-bold text-white">Platform Users Directory</h3>
             <input
               type="text"
+              autoComplete="off"
               value={searchUser}
               onChange={(e) => setSearchUser(e.target.value)}
               placeholder="Filter by name or email..."

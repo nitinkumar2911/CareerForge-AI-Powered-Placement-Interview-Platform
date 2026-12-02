@@ -67,8 +67,6 @@ const Login = () => {
       setSelectedRole('recruiter');
     } else if (queryRole === 'admin') {
       setSelectedRole('admin');
-      setEmail('admin@careerforge.io');
-      setPassword('password123');
     } else if (queryRole === 'student') {
       setSelectedRole('student');
     }
@@ -85,16 +83,10 @@ const Login = () => {
 
   const handleRoleChange = (role) => {
     setSelectedRole(role);
+    setEmail('');
+    setPassword('');
     setError('');
-    if (role === 'admin') {
-      setEmail('admin@careerforge.io');
-      setPassword('password123');
-    } else {
-      if (email === 'admin@careerforge.io') {
-        setEmail('');
-        setPassword('');
-      }
-    }
+    setSuccessMessage('');
   };
 
   // Step 1: Submit Credentials & trigger OTP
@@ -421,7 +413,7 @@ const Login = () => {
                 </div>
               )}
 
-              <form onSubmit={handleCredentialsSubmit} className="space-y-4">
+              <form onSubmit={handleCredentialsSubmit} autoComplete="off" className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1.5">
                     {selectedRole === 'student'
@@ -435,14 +427,15 @@ const Login = () => {
                     <input
                       type="email"
                       required
+                      autoComplete="off"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={
                         selectedRole === 'student'
-                          ? 'e.g. nitin2911.in@gmail.com or student@college.edu'
+                          ? 'Enter your student email address'
                           : selectedRole === 'recruiter'
-                          ? 'recruiter@company.com'
-                          : 'admin@careerforge.io'
+                          ? 'Enter your company email address'
+                          : 'Enter your administrator email address'
                       }
                       className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                     />
@@ -452,9 +445,7 @@ const Login = () => {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-xs font-medium text-slate-300">Password</label>
-                    {selectedRole === 'admin' ? (
-                      <span className="text-[11px] text-purple-400">admin pass: password123</span>
-                    ) : (
+                    {selectedRole !== 'admin' && (
                       <button
                         type="button"
                         onClick={handleOpenForgotPassword}
@@ -469,9 +460,10 @@ const Login = () => {
                     <input
                       type="password"
                       required
+                      autoComplete="new-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="Enter your password"
                       className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                     />
                   </div>
@@ -559,7 +551,7 @@ const Login = () => {
               </div>
             )}
 
-            <form onSubmit={handleOtpSubmit} className="space-y-4">
+            <form onSubmit={handleOtpSubmit} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-2 text-center">
                   Enter 6-Digit Verification Code
@@ -569,6 +561,7 @@ const Login = () => {
                   maxLength={6}
                   required
                   autoFocus
+                  autoComplete="one-time-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                   placeholder="••••••"
@@ -634,7 +627,7 @@ const Login = () => {
               </div>
             )}
 
-            <form onSubmit={handleSendResetOtp} className="space-y-4">
+            <form onSubmit={handleSendResetOtp} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1.5">
                   Registered Account Email
@@ -644,15 +637,10 @@ const Login = () => {
                   <input
                     type="email"
                     required
+                    autoComplete="off"
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
-                    placeholder={
-                      selectedRole === 'student'
-                        ? 'e.g. student@careerforge.io or your college email'
-                        : selectedRole === 'recruiter'
-                        ? 'e.g. recruiter@company.com'
-                        : 'e.g. user@careerforge.io'
-                    }
+                    placeholder="Enter your registered email address"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-white placeholder-slate-500 text-sm outline-none transition-all"
                   />
                 </div>
@@ -713,7 +701,7 @@ const Login = () => {
               <p className="text-[11px] text-slate-500 mt-1">Code expires in 5 minutes.</p>
             </div>
 
-            <form onSubmit={handleVerifyResetOtp} className="space-y-4">
+            <form onSubmit={handleVerifyResetOtp} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-2 text-center">
                   6-Digit Confirmation Code
@@ -724,6 +712,7 @@ const Login = () => {
                     required
                     maxLength={6}
                     autoFocus
+                    autoComplete="one-time-code"
                     value={resetOtp}
                     onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, ''))}
                     placeholder="••••••"
@@ -789,7 +778,7 @@ const Login = () => {
               </div>
             )}
 
-            <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
+            <form onSubmit={handleResetPasswordSubmit} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1.5">
                   New Password (min. 6 characters)
@@ -800,6 +789,7 @@ const Login = () => {
                     type="password"
                     required
                     minLength={6}
+                    autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter new password"
@@ -818,6 +808,7 @@ const Login = () => {
                     type="password"
                     required
                     minLength={6}
+                    autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter new password"

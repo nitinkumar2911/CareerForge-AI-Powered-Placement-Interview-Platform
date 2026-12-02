@@ -40,7 +40,7 @@ const StudentDashboard = () => {
   const [showDossierModal, setShowDossierModal] = useState(false);
   const [selectedDossier, setSelectedDossier] = useState(null);
   const [purpose, setPurpose] = useState('');
-  const [organization, setOrganization] = useState(user?.college || '');
+  const [organization, setOrganization] = useState('');
   const [requestSubmitting, setRequestSubmitting] = useState(false);
   const [requestNotice, setRequestNotice] = useState('');
 
@@ -407,7 +407,7 @@ const StudentDashboard = () => {
               </div>
             </div>
 
-            <form onSubmit={handleAnalyticsRequestSubmit} className="space-y-4">
+            <form onSubmit={handleAnalyticsRequestSubmit} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">
                   College / Academic Affiliation
@@ -415,9 +415,10 @@ const StudentDashboard = () => {
                 <input
                   type="text"
                   required
+                  autoComplete="off"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="e.g. Computer Science & Engineering, Tech University"
+                  placeholder="Enter your college or academic affiliation"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-purple-500"
                 />
               </div>
@@ -431,7 +432,7 @@ const StudentDashboard = () => {
                   rows={3}
                   value={purpose}
                   onChange={(e) => setPurpose(e.target.value)}
-                  placeholder="e.g. Researching target compensation packages, preparing for campus interviews, and understanding recruiter tech stack trends..."
+                  placeholder="Describe your intended purpose for access"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-purple-500 resize-none"
                 />
               </div>

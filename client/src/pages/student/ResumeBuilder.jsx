@@ -411,7 +411,8 @@ const ResumeBuilder = () => {
                   <div>
                     <input
                       type="text"
-                      placeholder="Or paste external image URL (e.g. https://...)"
+                      autoComplete="off"
+                      placeholder="Paste external image URL"
                       value={resumeData.personalInfo.profilePicture || ''}
                       onChange={(e) => setResumeData({
                         ...resumeData,
@@ -428,72 +429,84 @@ const ResumeBuilder = () => {
                   <label className="block text-xs text-slate-400 mb-1">Full Name</label>
                   <input
                     type="text"
+                    autoComplete="off"
+                    placeholder="Enter your full name"
                     value={resumeData.personalInfo.fullName}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, fullName: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">Email Address</label>
                   <input
                     type="email"
+                    autoComplete="off"
+                    placeholder="Enter your email address"
                     value={resumeData.personalInfo.email}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, email: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">Phone Number</label>
                   <input
                     type="text"
+                    autoComplete="off"
+                    placeholder="Enter your phone number"
                     value={resumeData.personalInfo.phone}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, phone: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">Location (City, Country)</label>
                   <input
                     type="text"
+                    autoComplete="off"
+                    placeholder="Enter your location"
                     value={resumeData.personalInfo.location}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, location: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">LinkedIn URL</label>
                   <input
                     type="text"
+                    autoComplete="off"
+                    placeholder="Enter your LinkedIn URL"
                     value={resumeData.personalInfo.linkedin}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, linkedin: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
                 <div>
                   <label className="block text-xs text-slate-400 mb-1">GitHub / Portfolio URL</label>
                   <input
                     type="text"
+                    autoComplete="off"
+                    placeholder="Enter your GitHub or portfolio URL"
                     value={resumeData.personalInfo.github}
                     onChange={(e) => setResumeData({
                       ...resumeData,
                       personalInfo: { ...resumeData.personalInfo, github: e.target.value }
                     })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                   />
                 </div>
               </div>
@@ -507,8 +520,8 @@ const ResumeBuilder = () => {
                     ...resumeData,
                     personalInfo: { ...resumeData.personalInfo, summary: e.target.value }
                   })}
-                  placeholder="Software Engineer specialized in high-performance web applications and distributed architectures..."
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                  placeholder="Write a brief professional summary"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
                 />
               </div>
             </div>
@@ -541,34 +554,39 @@ const ResumeBuilder = () => {
                       <label className="block text-[11px] text-slate-400 mb-1">Institution / University</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter institution or university"
                         value={edu.institution}
                         onChange={(e) => {
                           const updated = [...resumeData.education];
                           updated[idx].institution = e.target.value;
                           setResumeData({ ...resumeData, education: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">Degree & Major</label>
                       <input
                         type="text"
+                        autoComplete="off"
                         value={edu.degree}
                         onChange={(e) => {
                           const updated = [...resumeData.education];
                           updated[idx].degree = e.target.value;
                           setResumeData({ ...resumeData, education: updated });
                         }}
-                        placeholder="B.S. in Computer Science"
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        placeholder="Enter degree and major"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Timeline (e.g. 2022 - 2026)</label>
+                      <label className="block text-[11px] text-slate-400 mb-1">Timeline</label>
                       <input
                         type="text"
-                        value={`${edu.startYear} - ${edu.endYear}`}
+                        autoComplete="off"
+                        placeholder="Enter timeline (start - end)"
+                        value={(edu.startYear || edu.endYear) ? `${edu.startYear} - ${edu.endYear}` : ''}
                         onChange={(e) => {
                           const parts = e.target.value.split('-');
                           const updated = [...resumeData.education];
@@ -576,21 +594,22 @@ const ResumeBuilder = () => {
                           updated[idx].endYear = parts[1]?.trim() || '';
                           setResumeData({ ...resumeData, education: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">CGPA / Honors</label>
                       <input
                         type="text"
+                        autoComplete="off"
                         value={edu.grade}
                         onChange={(e) => {
                           const updated = [...resumeData.education];
                           updated[idx].grade = e.target.value;
                           setResumeData({ ...resumeData, education: updated });
                         }}
-                        placeholder="CGPA: 9.2 / 10.0"
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        placeholder="Enter CGPA or honors"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                   </div>
@@ -626,33 +645,39 @@ const ResumeBuilder = () => {
                       <label className="block text-[11px] text-slate-400 mb-1">Company</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter company name"
                         value={exp.company}
                         onChange={(e) => {
                           const updated = [...resumeData.experience];
                           updated[idx].company = e.target.value;
                           setResumeData({ ...resumeData, experience: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">Role Title</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter role title"
                         value={exp.role}
                         onChange={(e) => {
                           const updated = [...resumeData.experience];
                           updated[idx].role = e.target.value;
                           setResumeData({ ...resumeData, experience: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Duration (e.g. May 2025 - Aug 2025)</label>
+                      <label className="block text-[11px] text-slate-400 mb-1">Duration</label>
                       <input
                         type="text"
-                        value={`${exp.startDate} - ${exp.endDate}`}
+                        autoComplete="off"
+                        placeholder="Enter duration (start - end)"
+                        value={(exp.startDate || exp.endDate) ? `${exp.startDate} - ${exp.endDate}` : ''}
                         onChange={(e) => {
                           const parts = e.target.value.split('-');
                           const updated = [...resumeData.experience];
@@ -660,21 +685,22 @@ const ResumeBuilder = () => {
                           updated[idx].endDate = parts[1]?.trim() || '';
                           setResumeData({ ...resumeData, experience: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">Location</label>
                       <input
                         type="text"
+                        autoComplete="off"
                         value={exp.location}
                         onChange={(e) => {
                           const updated = [...resumeData.experience];
                           updated[idx].location = e.target.value;
                           setResumeData({ ...resumeData, experience: updated });
                         }}
-                        placeholder="Remote / City"
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        placeholder="Enter location"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                   </div>
@@ -689,8 +715,8 @@ const ResumeBuilder = () => {
                         updated[idx].description = e.target.value;
                         setResumeData({ ...resumeData, experience: updated });
                       }}
-                      placeholder="Reduced latency by 32% using Node.js caching..."
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                      placeholder="Describe your responsibilities and measurable impact"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                     />
                   </div>
                 </div>
@@ -725,53 +751,60 @@ const ResumeBuilder = () => {
                       <label className="block text-[11px] text-slate-400 mb-1">Project Title</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter project title"
                         value={proj.title}
                         onChange={(e) => {
                           const updated = [...resumeData.projects];
                           updated[idx].title = e.target.value;
                           setResumeData({ ...resumeData, projects: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">Tech Stack (comma-separated)</label>
                       <input
                         type="text"
+                        autoComplete="off"
                         value={Array.isArray(proj.techStack) ? proj.techStack.join(', ') : proj.techStack}
                         onChange={(e) => {
                           const updated = [...resumeData.projects];
                           updated[idx].techStack = e.target.value.split(',').map(s => s.trim());
                           setResumeData({ ...resumeData, projects: updated });
                         }}
-                        placeholder="React, Node.js, Socket.io, MongoDB"
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        placeholder="Enter technologies used (comma separated)"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">Live URL</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter live project URL"
                         value={proj.liveLink}
                         onChange={(e) => {
                           const updated = [...resumeData.projects];
                           updated[idx].liveLink = e.target.value;
                           setResumeData({ ...resumeData, projects: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">GitHub Repo URL</label>
                       <input
                         type="text"
+                        autoComplete="off"
+                        placeholder="Enter GitHub repository URL"
                         value={proj.githubLink}
                         onChange={(e) => {
                           const updated = [...resumeData.projects];
                           updated[idx].githubLink = e.target.value;
                           setResumeData({ ...resumeData, projects: updated });
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                        className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                       />
                     </div>
                   </div>
@@ -780,13 +813,14 @@ const ResumeBuilder = () => {
                     <label className="block text-[11px] text-slate-400 mb-1">Key Description & Architectural Impact</label>
                     <textarea
                       rows={2}
+                      placeholder="Describe the project and your key contributions"
                       value={proj.description}
                       onChange={(e) => {
                         const updated = [...resumeData.projects];
                         updated[idx].description = e.target.value;
                         setResumeData({ ...resumeData, projects: updated });
                       }}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                     />
                   </div>
                 </div>
@@ -803,10 +837,11 @@ const ResumeBuilder = () => {
                 <label className="block text-xs text-slate-400 mb-1">Languages & Core Technical (comma separated)</label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={techSkillsStr}
                   onChange={(e) => setTechSkillsStr(e.target.value)}
-                  placeholder="JavaScript, TypeScript, Python, Go, C++, SQL"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs"
+                  placeholder="Enter programming languages and core skills"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                 />
               </div>
 
@@ -814,10 +849,11 @@ const ResumeBuilder = () => {
                 <label className="block text-xs text-slate-400 mb-1">Frameworks & Libraries</label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={frameworksStr}
                   onChange={(e) => setFrameworksStr(e.target.value)}
-                  placeholder="React 18, Node.js, Express, Next.js, Tailwind CSS"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs"
+                  placeholder="Enter frameworks and libraries"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                 />
               </div>
 
@@ -825,10 +861,11 @@ const ResumeBuilder = () => {
                 <label className="block text-xs text-slate-400 mb-1">Developer Tools & Infrastructure</label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={toolsStr}
                   onChange={(e) => setToolsStr(e.target.value)}
-                  placeholder="Docker, Git, MongoDB, PostgreSQL, Redis, AWS"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs"
+                  placeholder="Enter developer tools and platforms"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                 />
               </div>
 
@@ -836,10 +873,11 @@ const ResumeBuilder = () => {
                 <label className="block text-xs text-slate-400 mb-1">Soft & Collaborative Skills</label>
                 <input
                   type="text"
+                  autoComplete="off"
                   value={softSkillsStr}
                   onChange={(e) => setSoftSkillsStr(e.target.value)}
-                  placeholder="System Design, Agile Scrum, Problem Solving"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs"
+                  placeholder="Enter soft and collaborative skills"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs placeholder:text-slate-500"
                 />
               </div>
             </div>
@@ -1055,7 +1093,7 @@ const ResumeBuilder = () => {
             <div className="border-b-2 border-slate-900 pb-4 flex items-center justify-between gap-4">
               <div className="text-left flex-1 min-w-0">
                 <h1 className="text-2xl font-black tracking-tight text-slate-950 font-sans uppercase">
-                  {resumeData.personalInfo?.fullName || 'Alex Rivera'}
+                  {resumeData.personalInfo?.fullName || 'Your Full Name'}
                 </h1>
                 <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-xs text-slate-600 font-sans mt-1">
                   {resumeData.personalInfo?.email && <span>{resumeData.personalInfo.email}</span>}

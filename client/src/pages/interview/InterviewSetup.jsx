@@ -272,9 +272,10 @@ const InterviewSetup = () => {
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter domains (e.g. AI, React, Cloud)..."
+              placeholder="Search domains..."
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs outline-none focus:border-brand-500 placeholder-slate-500"
             />
           </div>
@@ -364,12 +365,13 @@ const InterviewSetup = () => {
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <input
               type="text"
+              autoComplete="off"
               value={customRole}
               onChange={(e) => {
                 setCustomRole(e.target.value);
                 setUseCustomRole(true);
               }}
-              placeholder="e.g. SRE / Systems Engineer"
+              placeholder="Enter a custom role"
               className={`px-3 py-2 rounded-xl bg-slate-800 border text-white text-xs outline-none w-full sm:w-60 ${
                 useCustomRole ? 'border-brand-500 ring-2 ring-brand-500/30' : 'border-slate-700'
               }`}
