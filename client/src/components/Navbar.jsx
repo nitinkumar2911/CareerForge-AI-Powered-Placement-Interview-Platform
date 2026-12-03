@@ -98,11 +98,10 @@ const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4 xl:gap-6">
+      <div className="flex items-center justify-between w-full h-16 px-5 gap-4">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0 whitespace-nowrap">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
@@ -117,67 +116,67 @@ const Navbar = () => {
           </Link>
 
           {/* Navigation Links */}
-          <div className="hidden lg:flex items-center justify-center gap-1.5 xl:gap-2 flex-1 min-w-0">
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3.5">
             <Link
               to="/jobs"
-              className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+              className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive('/jobs') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
               }`}
             >
-              <Briefcase className="w-4 h-4 flex-shrink-0" />
+              <Briefcase className="w-4 h-4 shrink-0" />
               Jobs
             </Link>
 
             {isStudent && (
               <>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/resume"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/resume') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <FileText className="w-4 h-4 flex-shrink-0" />
+                  <FileText className="w-4 h-4 shrink-0" />
                   ATS Resume Builder
                 </Link>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/interview/setup"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/interview/setup') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Bot className="w-4 h-4 text-brand-400 animate-pulse flex-shrink-0" />
+                  <Bot className="w-4 h-4 text-brand-400 animate-pulse shrink-0" />
                   AI Interview Room
                 </Link>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/applications"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/applications') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
                   Applications
                 </Link>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/interviews"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/interviews') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Award className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                  <Award className="w-4 h-4 text-purple-400 shrink-0" />
                   Mock History
                 </Link>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/profile"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/profile') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <User className="w-4 h-4 flex-shrink-0" />
+                  <User className="w-4 h-4 shrink-0" />
                   Profile
                 </Link>
               </>
@@ -185,24 +184,24 @@ const Navbar = () => {
 
             {isRecruiter && (
               <>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/recruiter/dashboard"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/recruiter/dashboard') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
                   Recruiter Hub
                 </Link>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/recruiter/post-job"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/recruiter/post-job') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Briefcase className="w-4 h-4 flex-shrink-0" />
+                  <Briefcase className="w-4 h-4 shrink-0" />
                   Post a Job
                 </Link>
               </>
@@ -210,14 +209,14 @@ const Navbar = () => {
 
             {isAdmin && (
               <>
-                <span className="h-4 w-[1px] bg-white/10 flex-shrink-0" aria-hidden="true" />
+                <span className="h-4 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/admin/dashboard"
-                  className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/admin/dashboard') ? 'bg-slate-800 text-purple-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Shield className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                  <Shield className="w-4 h-4 text-purple-400 shrink-0" />
                   Admin Console
                 </Link>
               </>
@@ -225,7 +224,7 @@ const Navbar = () => {
           </div>
 
           {/* Right Action / Auth & Demo Switcher */}
-          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             
             {/* Professional Portal Switcher */}
             <div className="relative">
@@ -335,9 +334,9 @@ const Navbar = () => {
 
                 <Link
                   to={isStudent ? '/student/dashboard' : isRecruiter ? '/recruiter/dashboard' : '/admin/dashboard'}
-                  className="flex items-center gap-2 text-sm text-slate-200 hover:text-white flex-shrink-0"
+                  className="flex items-center gap-2 text-sm text-slate-200 hover:text-white shrink-0"
                 >
-                  <div className="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center font-bold text-xs text-white uppercase overflow-hidden border border-brand-400/50 flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center font-bold text-xs text-white uppercase overflow-hidden border border-brand-400/50 shrink-0">
                     {user?.avatar ? (
                       <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                     ) : (
@@ -350,17 +349,19 @@ const Navbar = () => {
                   </div>
                 </Link>
 
-                <button
-                  onClick={handleOpenSignOutModal}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors flex-shrink-0"
-                  title="Sign Out"
-                  aria-label="Sign Out"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
+                <div className="ml-1 pl-2 border-l border-white/10 flex items-center shrink-0">
+                  <button
+                    onClick={handleOpenSignOutModal}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors"
+                    title="Sign Out"
+                    aria-label="Sign Out"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/login"
                   className="px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
@@ -386,7 +387,6 @@ const Navbar = () => {
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-        </div>
       </div>
 
       {/* Mobile menu */}
