@@ -14,7 +14,8 @@ const {
   updateProfile,
   demoLogin,
   getEmailStatus,
-  changePassword
+  changePassword,
+  deleteMyAccount
 } = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
 
@@ -32,5 +33,6 @@ router.get('/email-status', getEmailStatus);
 router.get('/me', protect, getMe);
 router.put('/profile', protect, updateProfile);
 router.put('/change-password', protect, changePassword);
+router.delete('/account', protect, deleteMyAccount);
 
 module.exports = router;

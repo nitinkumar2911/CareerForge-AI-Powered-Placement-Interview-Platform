@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
+import SignOutModal from './SignOutModal';
 import {
   Sparkles,
   Briefcase,
@@ -20,12 +21,13 @@ import {
 } from 'lucide-react';
 
 const Navbar = () => {
-  const { user, isAuthenticated, logout, demoLogin, isStudent, isRecruiter, isAdmin } = useAuth();
+  const { user, isAuthenticated, logout, removeAccount, demoLogin, isStudent, isRecruiter, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [demoDropdownOpen, setDemoDropdownOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+  const [signOutModalOpen, setSignOutModalOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [recentNotifs, setRecentNotifs] = useState([]);
 
@@ -46,9 +48,26 @@ const Navbar = () => {
     }
   }, [isAuthenticated, location.pathname]);
 
-  const handleLogout = () => {
+  const handleOpenSignOutModal = () => {
+    setDemoDropdownOpen(false);
+    setNotifDropdownOpen(false);
+    setSignOutModalOpen(true);
+  };
+
+  const handleConfirmSignOut = async () => {
     logout();
-    navigate('/login');
+    setSignOutModalOpen(false);
+    navigate('/login', {
+      state: { notice: 'You have signed out. Your saved account remains available below for quick sign-in.' }
+    });
+  };
+
+  const handleConfirmRemoveAccount = async () => {
+    await removeAccount();
+    setSignOutModalOpen(false);
+    navigate('/login', {
+      state: { notice: 'Your account and locally stored credentials have been permanently removed.' }
+    });
   };
 
   const handleQuickDemo = async (role) => {
@@ -322,9 +341,10 @@ const Navbar = () => {
                 </Link>
 
                 <button
-                  onClick={handleLogout}
+                  onClick={handleOpenSignOutModal}
                   className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors"
                   title="Sign Out"
+                  aria-label="Sign Out"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -463,7 +483,7 @@ const Navbar = () => {
             </div>
             {isAuthenticated ? (
               <button
-                onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
+                onClick={() => { setMobileMenuOpen(false); handleOpenSignOutModal(); }}
                 className="w-full mt-2 px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-slate-800 text-left"
               >
                 Sign Out ({user?.name})
@@ -489,6 +509,14 @@ const Navbar = () => {
           </div>
         </div>
       )}
+
+      <SignOutModal
+        isOpen={signOutModalOpen}
+        onClose={() => setSignOutModalOpen(false)}
+        user={user}
+        onSignOut={handleConfirmSignOut}
+        onRemoveAccount={handleConfirmRemoveAccount}
+      />
     </nav>
   );
 };

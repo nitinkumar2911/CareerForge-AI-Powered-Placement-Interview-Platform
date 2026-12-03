@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   Sparkles,
@@ -14,7 +14,8 @@ import {
   KeyRound,
   RotateCcw,
   CheckCircle2,
-  ChevronLeft
+  ChevronLeft,
+  X
 } from 'lucide-react';
 
 const Login = () => {
@@ -25,9 +26,12 @@ const Login = () => {
     demoLogin,
     forgotPassword,
     verifyResetOtp,
-    resetPassword
+    resetPassword,
+    savedAccounts,
+    removeSavedAccount
   } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
 
   const queryRole = searchParams.get('role');
@@ -71,6 +75,19 @@ const Login = () => {
       setSelectedRole('student');
     }
   }, [queryRole]);
+
+  useEffect(() => {
+    if (location.state?.notice) {
+      setSuccessMessage(location.state.notice);
+    }
+  }, [location.state]);
+
+  const handleSelectSavedAccount = (acc) => {
+    setSelectedRole(acc.role || 'student');
+    setEmail(acc.email || '');
+    setPassword('');
+    setError('');
+  };
 
   // Resend cooldown timer
   useEffect(() => {
@@ -392,6 +409,64 @@ const Login = () => {
                 <div className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
                   <span>{successMessage}</span>
+                </div>
+              )}
+
+              {/* Saved Accounts Switcher (populated only when user signs out & preserves profile) */}
+              {savedAccounts?.length > 0 && (
+                <div className="mb-5 pb-5 border-b border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      Saved Accounts
+                    </span>
+                    <span className="text-[10px] text-slate-500">Click to fill email</span>
+                  </div>
+                  <div className="space-y-2 max-h-40 overflow-y-auto pr-0.5">
+                    {savedAccounts.map((acc) => {
+                      const isSelected = email.toLowerCase() === acc.email?.toLowerCase();
+                      return (
+                        <div
+                          key={acc.email}
+                          className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${
+                            isSelected
+                              ? 'bg-brand-600/15 border-brand-500/50'
+                              : 'bg-slate-800/60 border-slate-700/70 hover:border-slate-600'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handleSelectSavedAccount(acc)}
+                            className="flex items-center gap-2.5 text-left flex-1 min-w-0"
+                          >
+                            <div className="w-8 h-8 rounded-full bg-brand-600/30 border border-brand-500/40 flex items-center justify-center text-xs font-bold text-brand-200 uppercase overflow-hidden flex-shrink-0">
+                              {acc.avatar ? (
+                                <img src={acc.avatar} alt={acc.name} className="w-full h-full object-cover" />
+                              ) : (
+                                acc.name?.charAt(0) || 'U'
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-semibold text-white truncate">
+                                {acc.name || acc.email}
+                              </div>
+                              <div className="text-[11px] text-slate-400 truncate">
+                                {acc.email} • <span className="capitalize">{acc.role}</span>
+                              </div>
+                            </div>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeSavedAccount(acc.email)}
+                            title="Forget saved account from this device"
+                            aria-label={`Remove ${acc.email} from saved accounts`}
+                            className="p-1 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-800 transition-colors flex-shrink-0"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 

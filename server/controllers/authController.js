@@ -4,6 +4,12 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Otp = require('../models/Otp');
 const PendingRegistration = require('../models/PendingRegistration');
+const Resume = require('../models/Resume');
+const Application = require('../models/Application');
+const Job = require('../models/Job');
+const InterviewSession = require('../models/InterviewSession');
+const Notification = require('../models/Notification');
+const AnalyticsRequest = require('../models/AnalyticsRequest');
 const {
   PRODUCER_EMAIL,
   isEmailConfigured,
@@ -938,6 +944,57 @@ exports.changePassword = async (req, res, next) => {
     res.json({
       success: true,
       message: 'Password changed successfully. Please sign in with your new password.'
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// @desc    Permanently delete authenticated user's account and associated data
+// @route   DELETE /api/auth/account
+// @access  Private
+exports.deleteMyAccount = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User account not found'
+      });
+    }
+
+    if (user.email === 'admin@careerforge.io') {
+      return res.status(403).json({
+        success: false,
+        message: 'The primary platform administrator account cannot be permanently deleted.'
+      });
+    }
+
+    const recruiterJobs = await Job.find({ recruiter: user._id }).select('_id');
+    const recruiterJobIds = recruiterJobs.map(j => j._id);
+
+    await Promise.all([
+      Resume.deleteMany({ student: user._id }),
+      Application.deleteMany({
+        $or: [
+          { student: user._id },
+          { recruiter: user._id },
+          ...(recruiterJobIds.length > 0 ? [{ job: { $in: recruiterJobIds } }] : [])
+        ]
+      }),
+      Job.deleteMany({ recruiter: user._id }),
+      InterviewSession.deleteMany({ student: user._id }),
+      Notification.deleteMany({ recipient: user._id }),
+      AnalyticsRequest.deleteMany({ user: user._id }),
+      Otp.deleteMany({ email: user.email }),
+      PendingRegistration.deleteMany({ email: user.email })
+    ]);
+
+    await user.deleteOne();
+
+    res.json({
+      success: true,
+      message: 'Account and all associated data permanently removed.'
     });
   } catch (err) {
     next(err);
