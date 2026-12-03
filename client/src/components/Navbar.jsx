@@ -116,67 +116,62 @@ const Navbar = () => {
           </Link>
 
           {/* Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          <div className="hidden lg:flex items-center gap-1">
             <Link
               to="/jobs"
-              className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive('/jobs') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
               }`}
             >
-              <Briefcase className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <Briefcase className="w-4 h-4 shrink-0" />
               Jobs
             </Link>
 
             {isStudent && (
               <>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/resume"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/resume') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <FileText className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                  <FileText className="w-4 h-4 shrink-0" />
                   ATS Resume Builder
                 </Link>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/interview/setup"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/interview/setup') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Bot className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-brand-400 animate-pulse shrink-0" />
+                  <Bot className="w-4 h-4 text-brand-400 animate-pulse shrink-0" />
                   AI Interview Room
                 </Link>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/applications"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/applications') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <LayoutDashboard className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
                   Applications
                 </Link>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/interviews"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/interviews') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Award className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-purple-400 shrink-0" />
+                  <Award className="w-4 h-4 text-purple-400 shrink-0" />
                   Mock History
                 </Link>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/student/profile"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/student/profile') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <User className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                  <User className="w-4 h-4 shrink-0" />
                   Profile
                 </Link>
               </>
@@ -184,42 +179,37 @@ const Navbar = () => {
 
             {isRecruiter && (
               <>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/recruiter/dashboard"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/recruiter/dashboard') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <LayoutDashboard className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
                   Recruiter Hub
                 </Link>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
                 <Link
                   to="/recruiter/post-job"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive('/recruiter/post-job') ? 'bg-slate-800 text-brand-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
-                  <Briefcase className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+                  <Briefcase className="w-4 h-4 shrink-0" />
                   Post a Job
                 </Link>
               </>
             )}
 
             {isAdmin && (
-              <>
-                <span className="h-3.5 w-[1px] bg-white/10 shrink-0" aria-hidden="true" />
-                <Link
-                  to="/admin/dashboard"
-                  className={`flex items-center gap-1.5 px-1.5 py-1 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-colors ${
-                    isActive('/admin/dashboard') ? 'bg-slate-800 text-purple-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                  }`}
-                >
-                  <Shield className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-purple-400 shrink-0" />
-                  Admin Console
-                </Link>
-              </>
+              <Link
+                to="/admin/dashboard"
+                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  isActive('/admin/dashboard') ? 'bg-slate-800 text-purple-400' : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                }`}
+              >
+                <Shield className="w-4 h-4 text-purple-400 shrink-0" />
+                Admin Console
+              </Link>
             )}
           </div>
 
@@ -349,16 +339,14 @@ const Navbar = () => {
                   </div>
                 </Link>
 
-                <div className="ml-1 pl-2 border-l border-white/10 flex items-center shrink-0">
-                  <button
-                    onClick={handleOpenSignOutModal}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors"
-                    title="Sign Out"
-                    aria-label="Sign Out"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                </div>
+                <button
+                  onClick={handleOpenSignOutModal}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition-colors shrink-0"
+                  title="Sign Out"
+                  aria-label="Sign Out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
               </div>
             ) : (
               <div className="flex items-center gap-2 shrink-0">
