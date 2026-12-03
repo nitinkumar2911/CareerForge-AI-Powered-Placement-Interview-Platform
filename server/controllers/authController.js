@@ -553,7 +553,7 @@ exports.updateProfile = async (req, res, next) => {
   try {
     const fieldsToUpdate = [
       'name', 'title', 'bio', 'phone', 'location', 'skills',
-      'githubUrl', 'linkedinUrl', 'portfolioUrl', 'college',
+      'githubUrl', 'linkedinUrl', 'portfolioUrl', 'leetcodeUrl', 'college',
       'graduationYear', 'cgpa', 'companyName', 'companyWebsite', 'avatar'
     ];
 

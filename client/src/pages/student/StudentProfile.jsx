@@ -23,7 +23,8 @@ import {
   Upload,
   BookOpen,
   Calendar,
-  Star
+  Star,
+  Code2
 } from 'lucide-react';
 
 const StudentProfile = () => {
@@ -41,6 +42,7 @@ const StudentProfile = () => {
     githubUrl: '',
     linkedinUrl: '',
     portfolioUrl: '',
+    leetcodeUrl: '',
     avatar: ''
   });
 
@@ -73,6 +75,7 @@ const StudentProfile = () => {
         githubUrl: user.githubUrl || '',
         linkedinUrl: user.linkedinUrl || '',
         portfolioUrl: user.portfolioUrl || '',
+        leetcodeUrl: user.leetcodeUrl || '',
         avatar: user.avatar || ''
       });
     }
@@ -384,6 +387,19 @@ const StudentProfile = () => {
                   value={profileData.portfolioUrl}
                   onChange={e => setProfileData(p => ({ ...p, portfolioUrl: e.target.value }))}
                   placeholder="Enter your portfolio or website URL"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                  <Code2 className="w-3 h-3" /> LeetCode URL
+                </label>
+                <input
+                  type="url"
+                  autoComplete="off"
+                  value={profileData.leetcodeUrl}
+                  onChange={e => setProfileData(p => ({ ...p, leetcodeUrl: e.target.value }))}
+                  placeholder="Enter your LeetCode URL"
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
                 />
               </div>

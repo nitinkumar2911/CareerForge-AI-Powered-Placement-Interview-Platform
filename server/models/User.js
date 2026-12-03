@@ -67,6 +67,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
+    leetcodeUrl: {
+      type: String,
+      default: ''
+    },
     // Student specifics
     college: {
       type: String,
