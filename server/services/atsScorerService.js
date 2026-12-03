@@ -7,18 +7,18 @@ function calculateATSScore(resumeData) {
   let score = 0;
   const feedback = [];
 
-  const { personalInfo, education, experience, projects, skills } = resumeData || {};
+  const { personalInfo, education, experience, projects, skills, certifications } = resumeData || {};
 
-  // 1. Personal & Contact Info (Max 20 pts)
+  // 1. Personal & Contact Info (Max 15 pts)
   let contactScore = 0;
-  if (personalInfo?.fullName) contactScore += 4;
-  if (personalInfo?.email) contactScore += 4;
-  if (personalInfo?.phone) contactScore += 4;
-  if (personalInfo?.linkedin) contactScore += 4;
-  if (personalInfo?.github || personalInfo?.website) contactScore += 4;
+  if (personalInfo?.fullName) contactScore += 3;
+  if (personalInfo?.email) contactScore += 3;
+  if (personalInfo?.phone) contactScore += 3;
+  if (personalInfo?.linkedin) contactScore += 3;
+  if (personalInfo?.github || personalInfo?.website) contactScore += 3;
 
   score += contactScore;
-  if (contactScore < 16) {
+  if (contactScore < 12) {
     feedback.push('Add all primary contact links (LinkedIn, GitHub, and Portfolio) to optimize recruiter reach.');
   }
 
@@ -72,19 +72,38 @@ function calculateATSScore(resumeData) {
     feedback.push('Showcase your technical capability with full-stack or specialized projects.');
   }
 
-  // 6. Skills Classification (Max 15 pts)
+  // 6. Skills Classification (Max 10 pts)
   let skillCount = 0;
   if (skills?.technical) skillCount += skills.technical.length;
   if (skills?.frameworks) skillCount += skills.frameworks.length;
   if (skills?.tools) skillCount += skills.tools.length;
 
   if (skillCount >= 8) {
-    score += 15;
+    score += 10;
   } else if (skillCount >= 4) {
-    score += 9;
+    score += 6;
     feedback.push('Enrich your technical skills section with core languages, frameworks, and modern developer tools.');
   } else {
     feedback.push('List relevant technologies, libraries, and cloud platforms to match recruiter keyword queries.');
+  }
+
+  // 7. Certifications (Max 10 pts)
+  const certList = Array.isArray(certifications) ? certifications : [];
+  const validCerts = certList.filter(c => (c.title || c.name || '').trim() && (c.issuer || '').trim());
+  const hasCertVerification = validCerts.some(
+    c => (c.credentialUrl || '').trim() || (c.credentialId || '').trim() || c.certificateFile?.fileData
+  );
+
+  if (validCerts.length >= 2 || (validCerts.length >= 1 && hasCertVerification)) {
+    score += 10;
+  } else if (validCerts.length === 1) {
+    score += 6;
+    feedback.push('Add another certification or attach a credential ID, verification URL, or certificate file for full verification credit.');
+  } else if (certList.some(c => (c.title || c.name || c.issuer || '').trim())) {
+    score += 3;
+    feedback.push('Complete both the certification title and issuing organization for each certification.');
+  } else {
+    feedback.push('Add relevant technical or industry certifications to validate your expertise and boost your ATS score.');
   }
 
   const finalScore = Math.min(100, Math.max(0, score));

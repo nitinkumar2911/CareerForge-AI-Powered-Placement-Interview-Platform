@@ -20,8 +20,54 @@ import {
   X,
   CloudUpload,
   FileCheck2,
-  TrendingUp
+  TrendingUp,
+  Award
 } from 'lucide-react';
+
+const CERTIFICATION_CATEGORIES = [
+  'Technical / Cloud',
+  'Course Completion',
+  'Professional License',
+  'Hackathon / Workshop',
+  'Other'
+];
+
+const createEmptyCertification = () => ({
+  title: '',
+  name: '',
+  issuer: '',
+  category: '',
+  startDate: '',
+  endDate: '',
+  doesNotExpire: false,
+  credentialId: '',
+  credentialUrl: '',
+  certificateFile: {
+    fileName: '',
+    fileType: '',
+    fileData: ''
+  }
+});
+
+const normalizeCertifications = (certs) => {
+  if (!Array.isArray(certs)) return [];
+  return certs.map(cert => ({
+    title: cert.title || cert.name || '',
+    name: cert.name || cert.title || '',
+    issuer: cert.issuer || '',
+    category: cert.category || '',
+    startDate: cert.startDate || '',
+    endDate: cert.endDate || cert.issueDate || '',
+    doesNotExpire: Boolean(cert.doesNotExpire),
+    credentialId: cert.credentialId || '',
+    credentialUrl: cert.credentialUrl || '',
+    certificateFile: {
+      fileName: cert.certificateFile?.fileName || '',
+      fileType: cert.certificateFile?.fileType || '',
+      fileData: cert.certificateFile?.fileData || ''
+    }
+  }));
+};
 
 const ResumeBuilder = () => {
   const [activeTab, setActiveTab] = useState('personal');
@@ -68,6 +114,7 @@ const ResumeBuilder = () => {
   const [uploadLoading, setUploadLoading] = useState(false);
   const [uploadResult, setUploadResult] = useState(null); // { atsScore, atsFeedback, fileName, uploadedAt }
   const [uploadError, setUploadError] = useState('');
+  const [certUploadErrors, setCertUploadErrors] = useState({});
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -88,7 +135,8 @@ const ResumeBuilder = () => {
             summary: '',
             profilePicture: '',
             ...(data.personalInfo || {})
-          }
+          },
+          certifications: normalizeCertifications(data.certifications)
         });
         setTechSkillsStr((data.skills?.technical || []).join(', '));
         setFrameworksStr((data.skills?.frameworks || []).join(', '));
@@ -110,6 +158,11 @@ const ResumeBuilder = () => {
     try {
       const payload = {
         ...resumeData,
+        certifications: (resumeData.certifications || []).map(cert => ({
+          ...cert,
+          name: cert.title || cert.name || '',
+          issueDate: cert.endDate || cert.issueDate || ''
+        })),
         skills: {
           technical: techSkillsStr.split(',').map(s => s.trim()).filter(Boolean),
           frameworks: frameworksStr.split(',').map(s => s.trim()).filter(Boolean),
@@ -119,7 +172,10 @@ const ResumeBuilder = () => {
       };
 
       const res = await api.put('/resume', payload);
-      setResumeData(res.data.resume);
+      setResumeData({
+        ...res.data.resume,
+        certifications: normalizeCertifications(res.data.resume?.certifications)
+      });
       setSaveMessage('Resume and ATS Score updated successfully!');
       setTimeout(() => setSaveMessage(''), 4000);
     } catch (err) {
@@ -217,6 +273,89 @@ const ResumeBuilder = () => {
     setResumeData({
       ...resumeData,
       projects: resumeData.projects.filter((_, i) => i !== index)
+    });
+  };
+
+  // Certification Helpers
+  const addCertification = () => {
+    setResumeData(prev => ({
+      ...prev,
+      certifications: [...(prev.certifications || []), createEmptyCertification()]
+    }));
+  };
+
+  const removeCertification = (index) => {
+    setResumeData(prev => ({
+      ...prev,
+      certifications: (prev.certifications || []).filter((_, i) => i !== index)
+    }));
+    setCertUploadErrors(prev => {
+      const next = { ...prev };
+      delete next[index];
+      return next;
+    });
+  };
+
+  const updateCertification = (index, patch) => {
+    setResumeData(prev => {
+      const updated = [...(prev.certifications || [])];
+      updated[index] = { ...updated[index], ...patch };
+      return { ...prev, certifications: updated };
+    });
+  };
+
+  const handleCertificateFileUpload = (index, file) => {
+    if (!file) return;
+    const allowedTypes = [
+      'application/pdf',
+      'image/png',
+      'image/jpeg',
+      'image/jpg',
+      'image/webp'
+    ];
+    const hasValidExt = /\.(pdf|png|jpg|jpeg|webp)$/i.test(file.name || '');
+    if (!allowedTypes.includes(file.type) && !hasValidExt) {
+      setCertUploadErrors(prev => ({
+        ...prev,
+        [index]: 'Only PDF, PNG, JPG, JPEG, or WebP files are allowed.'
+      }));
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setCertUploadErrors(prev => ({
+        ...prev,
+        [index]: 'Certificate file must be under 5 MB.'
+      }));
+      return;
+    }
+
+    setCertUploadErrors(prev => {
+      const next = { ...prev };
+      delete next[index];
+      return next;
+    });
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      updateCertification(index, {
+        certificateFile: {
+          fileName: file.name,
+          fileType: file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/png'),
+          fileData: reader.result
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const removeCertificateFile = (index) => {
+    updateCertification(index, {
+      certificateFile: { fileName: '', fileType: '', fileData: '' }
+    });
+    setCertUploadErrors(prev => {
+      const next = { ...prev };
+      delete next[index];
+      return next;
     });
   };
 
@@ -335,7 +474,8 @@ const ResumeBuilder = () => {
               { id: 'education', label: 'Education', icon: GraduationCap },
               { id: 'experience', label: 'Experience', icon: Briefcase },
               { id: 'projects', label: 'Projects', icon: Code },
-              { id: 'skills', label: 'Skills', icon: Layers }
+              { id: 'skills', label: 'Skills', icon: Layers },
+              { id: 'certifications', label: 'Certifications', icon: Award }
             ].map(tab => {
               const Icon = tab.icon;
               return (
@@ -883,6 +1023,221 @@ const ResumeBuilder = () => {
             </div>
           )}
 
+          {/* Form Tab 6: Certifications */}
+          {activeTab === 'certifications' && (
+            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                <h3 className="text-sm font-bold text-white">Certifications & Licenses</h3>
+                <button
+                  type="button"
+                  onClick={addCertification}
+                  className="flex items-center gap-1 text-xs text-brand-400 hover:text-brand-300 font-semibold"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Add Certification
+                </button>
+              </div>
+
+              {(resumeData.certifications || []).length === 0 ? (
+                <div className="p-6 rounded-xl bg-slate-800/40 border border-dashed border-slate-700 text-center space-y-2">
+                  <Award className="w-7 h-7 text-slate-500 mx-auto" />
+                  <p className="text-xs text-slate-400">
+                    No certifications added yet. Click <strong className="text-slate-200">+ Add Certification</strong> to include verified courses, cloud credentials, or licenses.
+                  </p>
+                </div>
+              ) : (
+                (resumeData.certifications || []).map((cert, idx) => (
+                  <div key={idx} className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-3 relative">
+                    <button
+                      type="button"
+                      onClick={() => removeCertification(idx)}
+                      aria-label="Remove certification"
+                      className="absolute top-3 right-3 text-slate-500 hover:text-red-400"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pr-6">
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Certification Title / Name</label>
+                        <input
+                          type="text"
+                          autoComplete="off"
+                          placeholder="Enter certification title or name"
+                          value={cert.title || ''}
+                          onChange={(e) => updateCertification(idx, { title: e.target.value, name: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Issuing Organization</label>
+                        <input
+                          type="text"
+                          autoComplete="off"
+                          placeholder="Enter issuing organization"
+                          value={cert.issuer || ''}
+                          onChange={(e) => updateCertification(idx, { issuer: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Certification Type / Category</label>
+                        <select
+                          value={cert.category || ''}
+                          onChange={(e) => updateCertification(idx, { category: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                        >
+                          <option value="">Select category</option>
+                          {CERTIFICATION_CATEGORIES.map(cat => (
+                            <option key={cat} value={cat}>{cat}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Credential ID (Optional)</label>
+                        <input
+                          type="text"
+                          autoComplete="off"
+                          placeholder="Enter credential ID"
+                          value={cert.credentialId || ''}
+                          onChange={(e) => updateCertification(idx, { credentialId: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Start Date</label>
+                        <input
+                          type="date"
+                          value={cert.startDate || ''}
+                          onChange={(e) => updateCertification(idx, { startDate: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">End / Completion Date</label>
+                        <input
+                          type="date"
+                          value={cert.endDate || ''}
+                          onChange={(e) => updateCertification(idx, { endDate: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                        />
+                      </div>
+
+                      <div className="sm:col-span-2 flex items-center gap-2 pt-0.5">
+                        <input
+                          id={`cert-no-expire-${idx}`}
+                          type="checkbox"
+                          checked={Boolean(cert.doesNotExpire)}
+                          onChange={(e) => updateCertification(idx, { doesNotExpire: e.target.checked })}
+                          className="w-3.5 h-3.5 rounded bg-slate-900 border-slate-700 text-brand-500 focus:ring-brand-500"
+                        />
+                        <label htmlFor={`cert-no-expire-${idx}`} className="text-[11px] text-slate-300 cursor-pointer">
+                          No Expiration / Does not expire
+                        </label>
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label className="block text-[11px] text-slate-400 mb-1">Credential URL (Optional)</label>
+                        <input
+                          type="url"
+                          autoComplete="off"
+                          placeholder="Enter credential verification URL"
+                          value={cert.credentialUrl || ''}
+                          onChange={(e) => updateCertification(idx, { credentialUrl: e.target.value })}
+                          className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-brand-500 placeholder:text-slate-500"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Certificate File Upload (Image or PDF) */}
+                    <div className="space-y-1.5 pt-1">
+                      <label className="block text-[11px] text-slate-400">
+                        Certificate Upload (Image or PDF · Max 5 MB)
+                      </label>
+
+                      {cert.certificateFile?.fileData ? (
+                        <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            {cert.certificateFile.fileType?.startsWith('image/') ? (
+                              <img
+                                src={cert.certificateFile.fileData}
+                                alt={cert.certificateFile.fileName || 'Certificate'}
+                                className="w-11 h-11 rounded-lg object-cover border border-slate-700 flex-shrink-0"
+                              />
+                            ) : (
+                              <div className="w-11 h-11 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 flex-shrink-0">
+                                <FileText className="w-5 h-5" />
+                              </div>
+                            )}
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-emerald-300 truncate">
+                                {cert.certificateFile.fileName || 'Uploaded Certificate'}
+                              </p>
+                              <p className="text-[10px] text-slate-500">Attached to certification record</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2 flex-shrink-0">
+                            <label className="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700 transition-colors">
+                              Replace
+                              <input
+                                type="file"
+                                accept=".pdf,.png,.jpg,.jpeg,.webp"
+                                className="hidden"
+                                onChange={(e) => handleCertificateFileUpload(idx, e.target.files?.[0])}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => removeCertificateFile(idx)}
+                              className="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-[11px] font-semibold transition-colors"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            handleCertificateFileUpload(idx, e.dataTransfer.files?.[0]);
+                          }}
+                          className="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border-2 border-dashed border-slate-700 hover:border-brand-500/60 bg-slate-900/60 transition-all text-center"
+                        >
+                          <Upload className="w-5 h-5 text-slate-400" />
+                          <span className="text-xs font-medium text-slate-300">
+                            Click or drop certificate file here
+                          </span>
+                          <span className="text-[10px] text-slate-500">
+                            Supports PDF, PNG, JPG, JPEG, WebP (Max 5 MB)
+                          </span>
+                          <input
+                            type="file"
+                            accept=".pdf,.png,.jpg,.jpeg,.webp"
+                            className="hidden"
+                            onChange={(e) => handleCertificateFileUpload(idx, e.target.files?.[0])}
+                          />
+                        </label>
+                      )}
+
+                      {certUploadErrors[idx] && (
+                        <div className="flex items-center gap-1.5 text-[11px] text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-2.5 py-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{certUploadErrors[idx]}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
         </div>
 
         {/* Right Side: ATS Score Meter & Real-Time Resume Preview (5 Cols) */}
@@ -1212,6 +1567,63 @@ const ResumeBuilder = () => {
                 {toolsStr && <div><strong className="text-slate-900">Tools & DB:</strong> {toolsStr}</div>}
               </div>
             </div>
+
+            {/* Certifications */}
+            {(resumeData.certifications || []).some(c => c.title || c.name || c.issuer) && (
+              <div className="mt-4">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 font-sans border-b border-slate-300 pb-0.5 mb-2">
+                  Certifications
+                </h2>
+                <div className="space-y-1.5 font-sans">
+                  {(resumeData.certifications || [])
+                    .filter(c => c.title || c.name || c.issuer)
+                    .map((cert, idx) => {
+                      const certTitle = cert.title || cert.name || 'Certification';
+                      const completionDate = cert.endDate || cert.issueDate || '';
+                      const dateParts = [
+                        cert.startDate && completionDate
+                          ? `${cert.startDate} - ${completionDate}`
+                          : completionDate || cert.startDate,
+                        cert.doesNotExpire ? 'No Expiration' : ''
+                      ].filter(Boolean);
+
+                      return (
+                        <div key={idx} className="flex items-start justify-between gap-3 text-xs">
+                          <div className="min-w-0">
+                            <div>
+                              <span className="font-bold text-slate-900">{certTitle}</span>
+                              {cert.issuer && <span className="text-slate-700"> – {cert.issuer}</span>}
+                              {cert.category && (
+                                <span className="text-[10px] text-slate-500"> ({cert.category})</span>
+                              )}
+                            </div>
+                            {(cert.credentialId || cert.credentialUrl) && (
+                              <div className="text-[10px] text-slate-600 flex flex-wrap items-center gap-x-2">
+                                {cert.credentialId && <span>Credential ID: {cert.credentialId}</span>}
+                                {cert.credentialUrl && (
+                                  <a
+                                    href={cert.credentialUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-brand-700 hover:underline inline-flex items-center gap-0.5"
+                                  >
+                                    Verify Credential <ExternalLink className="w-2.5 h-2.5" />
+                                  </a>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          {dateParts.length > 0 && (
+                            <span className="text-[10px] text-slate-500 whitespace-nowrap flex-shrink-0">
+                              {dateParts.join(' • ')}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
 
           </div>
 

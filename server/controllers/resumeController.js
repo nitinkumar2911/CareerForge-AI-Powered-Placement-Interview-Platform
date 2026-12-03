@@ -110,6 +110,7 @@ exports.getMyResume = async (req, res, next) => {
           tools: [],
           softSkills: []
         },
+        certifications: [],
         template: 'modern'
       });
 

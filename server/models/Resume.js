@@ -57,10 +57,21 @@ const resumeSchema = new mongoose.Schema(
     },
     certifications: [
       {
+        title: { type: String, default: '' },
         name: { type: String, default: '' },
         issuer: { type: String, default: '' },
+        category: { type: String, default: '' },
+        startDate: { type: String, default: '' },
+        endDate: { type: String, default: '' },
         issueDate: { type: String, default: '' },
-        credentialUrl: { type: String, default: '' }
+        doesNotExpire: { type: Boolean, default: false },
+        credentialId: { type: String, default: '' },
+        credentialUrl: { type: String, default: '' },
+        certificateFile: {
+          fileName: { type: String, default: '' },
+          fileType: { type: String, default: '' },
+          fileData: { type: String, default: '' }
+        }
       }
     ],
     template: {
