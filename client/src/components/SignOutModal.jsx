@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { LogOut, Trash2, AlertTriangle, AlertCircle, X, ShieldAlert, ArrowLeft } from 'lucide-react';
 
 /**
@@ -64,15 +65,15 @@ const SignOutModal = ({ isOpen, onClose, user, onSignOut, onRemoveAccount }) => 
     }
   };
 
-  return (
+  return createPortal(
     <div
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-black/60 backdrop-blur-md animate-in fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="signout-modal-title"
     >
-      <div className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden relative animate-in zoom-in-95">
+      <div className="w-full max-w-md my-auto max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl relative animate-in zoom-in-95">
         {/* Close button */}
         <button
           type="button"
@@ -230,7 +231,8 @@ const SignOutModal = ({ isOpen, onClose, user, onSignOut, onRemoveAccount }) => 
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
