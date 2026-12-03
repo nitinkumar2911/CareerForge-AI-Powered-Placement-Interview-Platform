@@ -84,6 +84,18 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
+    intermediate: {
+      schoolName: { type: String, default: '' },
+      board: { type: String, default: '' },
+      passingYear: { type: String, default: '' },
+      percentage: { type: String, default: '' }
+    },
+    highSchool: {
+      schoolName: { type: String, default: '' },
+      board: { type: String, default: '' },
+      passingYear: { type: String, default: '' },
+      percentage: { type: String, default: '' }
+    },
     // Recruiter specifics
     companyName: {
       type: String,

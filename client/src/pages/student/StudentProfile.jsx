@@ -39,6 +39,18 @@ const StudentProfile = () => {
     college: '',
     graduationYear: '',
     cgpa: '',
+    intermediate: {
+      schoolName: '',
+      board: '',
+      passingYear: '',
+      percentage: ''
+    },
+    highSchool: {
+      schoolName: '',
+      board: '',
+      passingYear: '',
+      percentage: ''
+    },
     githubUrl: '',
     linkedinUrl: '',
     portfolioUrl: '',
@@ -72,6 +84,18 @@ const StudentProfile = () => {
         college: user.college || '',
         graduationYear: user.graduationYear || '',
         cgpa: user.cgpa || '',
+        intermediate: {
+          schoolName: user.intermediate?.schoolName || '',
+          board: user.intermediate?.board || '',
+          passingYear: user.intermediate?.passingYear || '',
+          percentage: user.intermediate?.percentage || ''
+        },
+        highSchool: {
+          schoolName: user.highSchool?.schoolName || '',
+          board: user.highSchool?.board || '',
+          passingYear: user.highSchool?.passingYear || '',
+          percentage: user.highSchool?.percentage || ''
+        },
         githubUrl: user.githubUrl || '',
         linkedinUrl: user.linkedinUrl || '',
         portfolioUrl: user.portfolioUrl || '',
@@ -301,47 +325,150 @@ const StudentProfile = () => {
               <GraduationCap className="w-4 h-4 text-emerald-400" />
               Academic Details
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
-                  <BookOpen className="w-3 h-3" /> College / University
-                </label>
-                <input
-                  type="text"
-                  autoComplete="off"
-                  value={profileData.college}
-                  onChange={e => setProfileData(p => ({ ...p, college: e.target.value }))}
-                  placeholder="Enter your college or university"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
-                  <Calendar className="w-3 h-3" /> Graduation Year
-                </label>
-                <input
-                  type="text"
-                  autoComplete="off"
-                  value={profileData.graduationYear}
-                  onChange={e => setProfileData(p => ({ ...p, graduationYear: e.target.value }))}
-                  placeholder="Enter graduation year"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
-                  <Star className="w-3 h-3" /> CGPA / Percentage
-                </label>
-                <input
-                  type="text"
-                  autoComplete="off"
-                  value={profileData.cgpa}
-                  onChange={e => setProfileData(p => ({ ...p, cgpa: e.target.value }))}
-                  placeholder="Enter CGPA or percentage"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
-                />
+
+            {/* Higher Education (College / University) */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                Higher Education (College / University)
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                    <BookOpen className="w-3 h-3" /> College / University
+                  </label>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={profileData.college}
+                    onChange={e => setProfileData(p => ({ ...p, college: e.target.value }))}
+                    placeholder="Enter your college or university"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                    <Calendar className="w-3 h-3" /> Graduation Year
+                  </label>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={profileData.graduationYear}
+                    onChange={e => setProfileData(p => ({ ...p, graduationYear: e.target.value }))}
+                    placeholder="Enter graduation year"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                    <Star className="w-3 h-3" /> CGPA / Percentage
+                  </label>
+                  <input
+                    type="text"
+                    autoComplete="off"
+                    value={profileData.cgpa}
+                    onChange={e => setProfileData(p => ({ ...p, cgpa: e.target.value }))}
+                    placeholder="Enter CGPA or percentage"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                  />
+                </div>
               </div>
             </div>
+
+            {/* Intermediate (Class 12th) & High School (Class 10th) */}
+            {[
+              {
+                key: 'intermediate',
+                heading: 'Intermediate (Class 12th)',
+                schoolLabel: 'School / College Name',
+                schoolPlaceholder: 'Enter Class 12th school name'
+              },
+              {
+                key: 'highSchool',
+                heading: 'High School (Class 10th)',
+                schoolLabel: 'School Name',
+                schoolPlaceholder: 'Enter Class 10th school name'
+              }
+            ].map(section => (
+              <div key={section.key} className="pt-5 border-t border-slate-800 space-y-3">
+                <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                  {section.heading}
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                      <BookOpen className="w-3 h-3" /> {section.schoolLabel}
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="off"
+                      value={profileData[section.key]?.schoolName || ''}
+                      onChange={e =>
+                        setProfileData(p => ({
+                          ...p,
+                          [section.key]: { ...p[section.key], schoolName: e.target.value }
+                        }))
+                      }
+                      placeholder={section.schoolPlaceholder}
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                      <GraduationCap className="w-3 h-3" /> Board
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="off"
+                      value={profileData[section.key]?.board || ''}
+                      onChange={e =>
+                        setProfileData(p => ({
+                          ...p,
+                          [section.key]: { ...p[section.key], board: e.target.value }
+                        }))
+                      }
+                      placeholder="e.g., CBSE, ICSE, State Board"
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                      <Calendar className="w-3 h-3" /> Passing Year
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="off"
+                      value={profileData[section.key]?.passingYear || ''}
+                      onChange={e =>
+                        setProfileData(p => ({
+                          ...p,
+                          [section.key]: { ...p[section.key], passingYear: e.target.value }
+                        }))
+                      }
+                      placeholder="Enter passing year"
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-slate-400 mb-1 flex items-center gap-1">
+                      <Star className="w-3 h-3" /> Percentage / CGPA
+                    </label>
+                    <input
+                      type="text"
+                      autoComplete="off"
+                      value={profileData[section.key]?.percentage || ''}
+                      onChange={e =>
+                        setProfileData(p => ({
+                          ...p,
+                          [section.key]: { ...p[section.key], percentage: e.target.value }
+                        }))
+                      }
+                      placeholder="Enter percentage or CGPA"
+                      className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-brand-500"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Social & Links */}
